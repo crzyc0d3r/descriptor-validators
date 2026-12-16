@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="639" height="787" viewBox="0 0 639 787" role="img" aria-labelledby="title description">
+  <title id="title">Reusable validators with Python descriptors · Architecture and data flow</title>
+  <desc id="description">Define a descriptor on the class → __set_name__ Record the attribute name. __set_name__ Record the attribute name → Assign a value. Assign a value → __set__ Does the value pass validation?. __set__ Does the value pass validation? → Reject the assignment (No). __set__ Does the value pass validation? → Store the validated value (Yes). Store the validated value → __get__ Read the attribute.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
+  </defs>
+  <rect x="1" y="1" width="637" height="785" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M176.5,76.29 C176.5,86.53 176.5,97.81 176.5,108.68" class="edge-bg"/><path d="M176.5,76.29 C176.5,86.53 176.5,97.81 176.5,108.68" class="edge"/><polygon class="arrow" points="180.1,108.39 176.5,118.69 172.89,108.39"/></g>
+    <g class="gray"><path d="M176.5,199.34 C176.5,209.55 176.5,220.75 176.5,231.44" class="edge-bg"/><path d="M176.5,199.34 C176.5,209.55 176.5,220.75 176.5,231.44" class="edge"/><polygon class="arrow" points="180.1,231.34 176.5,241.64 172.89,231.34"/></g>
+    <g class="gray"><path d="M176.5,314.43 C176.5,324.36 176.5,335.58 176.5,346.75" class="edge-bg"/><path d="M176.5,314.43 C176.5,324.36 176.5,335.58 176.5,346.75" class="edge"/><polygon class="arrow" points="180.1,346.52 176.5,356.82 172.89,346.52"/></g>
+    <g class="red"><path d="M163.83,460.26 C158.12,482.24 151.4,508.09 145.74,529.87" class="edge-bg"/><path d="M163.83,460.26 C158.12,482.24 151.4,508.09 145.74,529.87" class="edge"/><polygon class="arrow" points="149.27,530.64 143.19,539.7 142.29,528.83"/></g>
+    <g class="green"><path d="M254.64,460.48 C293.02,484.55 338.74,513.21 375.23,536.08" class="edge-bg"/><path d="M254.64,460.48 C293.02,484.55 338.74,513.21 375.23,536.08" class="edge"/><polygon class="arrow" points="377.08,532.99 383.89,541.51 373.25,539.1"/></g>
+    <g class="gray"><path d="M440.5,612.21 C440.5,622.27 440.5,633.55 440.5,644.51" class="edge-bg"/><path d="M440.5,612.21 C440.5,622.27 440.5,633.55 440.5,644.51" class="edge"/><polygon class="arrow" points="444.1,644.35 440.5,654.65 436.89,644.35"/></g>
+    <g class="ink"><rect class="node" x="25" y="0" width="303" height="76" rx="14"/><circle class="well" cx="56" cy="38" r="20"/><use xlink:href="#i-code" transform="translate(42.8,24.8) scale(.55)"/><text x="197.5" y="32.5" class="main">Define a descriptor on the</text><text x="197.5" y="55.5" class="main">class</text></g>
+    <g class="green"><rect class="node" x="24" y="123" width="305" height="76" rx="14"/><circle class="well" cx="55" cy="161" r="20"/><use xlink:href="#i-db" transform="translate(41.8,147.8) scale(.55)"/><text x="197.5" y="155.5" class="main">__set_name__</text><text x="197.5" y="178.5" class="sub">Record the attribute name</text></g>
+    <g class="green"><rect class="node" x="76.5" y="246" width="200" height="68" rx="14"/><circle class="well" cx="107.5" cy="280" r="20"/><use xlink:href="#i-grid" transform="translate(94.3,266.8) scale(.55)"/><text x="197.5" y="286" class="main">Assign a value</text></g>
+    <g class="amber"><rect class="node" x="52.5" y="361" width="248" height="99" rx="14"/><circle class="well" cx="83.5" cy="410.5" r="20"/><use xlink:href="#i-split" transform="translate(70.3,397.3) scale(.55)"/><text x="197.5" y="393.5" class="main">__set__</text><text x="197.5" y="416.5" class="sub">Does the value pass</text><text x="197.5" y="439.5" class="sub">validation?</text></g>
+    <g class="red"><rect class="node" x="0" y="544" width="267" height="68" rx="14"/><circle class="well" cx="31" cy="578" r="20"/><use xlink:href="#i-stop" transform="translate(17.8,564.8) scale(.55)"/><text x="154.5" y="584" class="main">Reject the assignment</text></g>
+    <g class="violet"><rect class="node" x="294.5" y="544" width="292" height="68" rx="14"/><circle class="well" cx="325.5" cy="578" r="20"/><use xlink:href="#i-shield" transform="translate(312.3,564.8) scale(.55)"/><text x="461.5" y="584" class="main">Store the validated value</text></g>
+    <g class="green"><rect class="node" x="323.5" y="659" width="234" height="76" rx="14"/><circle class="well" cx="354.5" cy="697" r="20"/><use xlink:href="#i-check" transform="translate(341.3,683.8) scale(.55)"/><text x="461.5" y="691.5" class="main">__get__</text><text x="461.5" y="714.5" class="sub">Read the attribute</text></g>
+    <g class="red"><rect class="pill" x="161.57" y="487" width="46" height="30" rx="10"/><text x="184.57" y="507.6" class="badge">No</text></g>
+    <g class="green"><rect class="pill" x="351.57" y="487" width="49" height="30" rx="10"/><text x="376.07" y="507.6" class="badge">Yes</text></g>
+  </g>
+</svg>
