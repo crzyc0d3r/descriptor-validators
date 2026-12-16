@@ -1,7 +1,7 @@
-# descriptor-validators
+# Reusable validators with Python descriptors
 
-Python descriptors as reusable attribute validators — the elegant escape
-from getter/setter sprawl.
+Define a validation rule once and reuse it across Python attributes.
+The examples show how descriptors enforce the rule on assignment.
 
 ## What this does and why
 
@@ -36,14 +36,14 @@ The script demonstrates both approaches side by side, proves that invalid
 construction *and* invalid assignment raise errors, and counts the lines of
 code each approach costs per attribute.
 
+![Reusable validators with Python descriptors · Architecture and data flow](docs/architecture.svg)
+
 ## Code map
 
 | File | Responsibility |
 | --- | --- |
 | `main.py` | Everything: the property-based baseline, the `Positive` and `Bounded` descriptors, the descriptor-backed `Stock` class, and a self-checking demo (`expect_error` asserts each invalid case is rejected). |
 | `requirements.txt` | Standard library only. |
-
-(Single-file demo, so no architecture diagram needed.)
 
 ## Run it
 
